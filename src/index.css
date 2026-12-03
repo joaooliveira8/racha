@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+
+/*
+  Racha mora numa mesa de boteco: papel de comanda, tinta de impressora térmica e o verde do Pix.
+  - Neutros quentes. Nenhuma superfície tem cor própria.
+  - Um destaque só (acc), o verde do pagamento: botão principal, seleção e o valor que importa.
+  - Três papéis de texto: ink (principal), sub (secundário) e muted (meta, números pequenos).
+  - night: a faixa do Pix, como o bar depois das dez.
+
+  Temas:
+  - :root                      → claro (padrão)
+  - prefers-color-scheme: dark → escuro quando o sistema pede e não há escolha salva
+  - [data-theme='dark']        → escuro escolhido no botão do topo
+  - .papel                     → comprovantes e comanda: papel é papel, claro nos dois temas
+*/
+:root,
+.papel {
+  --bg: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --sub: #5e554a;
+  --muted: #736a5e;
+  --line: rgb(31 27 22 / 0.1);
+  --acc: #0b7a55;
+  --acc-hover: #096a4a;
+  --acc-ink: #ffffff;
+  --acc-soft: #dcede4;
+  --warn: #9a5506;
+}
+
+:root {
+  --night: #161513;
+  --night-2: #1f1d1a;
+  --night-line: rgb(239 233 222 / 0.1);
+  --device: #1f1b16;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #161513;
+    --card: #1c1a18;
+    --raised: #262421;
+    --ink: #efe9de;
+    --sub: #aaa398;
+    --muted: #8f887d;
+    --line: rgb(239 233 222 / 0.09);
+    --acc: #45b58c;
+    --acc-hover: #5cc29c;
+    --acc-ink: #0d1f17;
+    --acc-soft: rgb(69 181 140 / 0.16);
+    --warn: #e3a75a;
+    --night: #0e0d0b;
+    --night-2: #1c1a18;
+    --device: #0b0a09;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #161513;
+  --card: #1c1a18;
+  --raised: #262421;
+  --ink: #efe9de;
+  --sub: #aaa398;
+  --muted: #8f887d;
+  --line: rgb(239 233 222 / 0.09);
+  --acc: #45b58c;
+  --acc-hover: #5cc29c;
+  --acc-ink: #0d1f17;
+  --acc-soft: rgb(69 181 140 / 0.16);
+  --warn: #e3a75a;
+  --night: #0e0d0b;
+  --night-2: #1c1a18;
+  --device: #0b0a09;
+  color-scheme: dark;
+}
+
+/* O papel fixa o próprio texto: dentro dele, ink e companhia voltam aos valores claros. */
+.papel {
+  color: var(--ink);
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-acc-hover: var(--acc-hover);
+  --color-acc-ink: var(--acc-ink);
+  --color-acc-soft: var(--acc-soft);
+  --color-warn: var(--warn);
+
+  /* O papel térmico é fixo nos dois temas. O corpo do celular escurece no tema escuro, para destacar do tampo. */
+  --color-paper: #fffdf8;
+  --color-device: var(--device);
+
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-ink: #efe9de;
+  --color-night-sub: #aaa398;
+  --color-night-line: var(--night-line);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  /* Elementos que entram de lado não podem abrir rolagem horizontal. clip (e não hidden) mantém o sticky do topo. */
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--acc-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/*
+  Assinatura: a borda serrilhada do papel térmico, cortado na serrinha da impressora.
+  Só aparece em comprovantes. A sombra fica num elemento de fora (drop-shadow), porque a máscara corta box-shadow.
+*/
+@utility serrilha {
+  --s: 6px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--s)) 100%;
+  padding-bottom: calc(var(--s) + 20px);
+}
+
+/*
+  Movimento. Tudo é transform, opacity ou clip-path: nada recalcula layout.
+  Quem pede menos movimento no sistema vê a página já pronta, sem nada escondido.
+*/
+
+/* Revelar ao rolar: o JS marca data-shown quando o elemento entra na tela. --d escalona os vizinhos. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s var(--ease-soft),
+      transform 0.7s var(--ease-soft);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal='fade'] {
+    transform: none;
+  }
+  [data-reveal='left'] {
+    transform: translateX(-28px);
+  }
+  [data-reveal='right'] {
+    transform: translateX(28px);
+  }
+  [data-reveal='scale'] {
+    transform: scale(0.96);
+  }
+  /* Comprovante saindo da impressora: o papel aparece de cima para baixo. */
+  [data-reveal='print'] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.4s cubic-bezier(0.5, 0, 0.2, 1) var(--d, 0ms);
+  }
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal='print'][data-shown] {
+    /* Margem negativa para não cortar a sombra nem a serrilha depois de impresso. */
+    clip-path: inset(-40px -40px -60px -40px);
+  }
+}
+
+/* Barra de quem já pagou, no celular do início. */
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+}
+.barra-encher {
+  transform-origin: left;
+  animation: encher 1.2s var(--ease-soft) 0.9s both;
+}
+
+/* Linha da câmera passando pela comanda. */
+@keyframes escanear {
+  from {
+    transform: translateY(-8%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+.escaneando {
+  animation: escanear 2.8s ease-in-out infinite alternate;
+}
+
+/* Faixa de exemplos: duas cópias lado a lado, a primeira sai pela esquerda e a segunda toma o lugar. */
+@keyframes faixa {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.faixa {
+  animation: faixa 60s linear infinite;
+}
+.faixa[data-pausada] {
+  animation-play-state: paused;
+}
+
+/* Valor que acabou de mudar no simulador: pisca no verde e assenta. */
+@keyframes mudou {
+  from {
+    background-color: var(--acc-soft);
+    transform: translateY(-3px);
+  }
+}
+.mudou {
+  display: inline-block;
+  border-radius: 3px;
+  animation: mudou 0.6s var(--ease-soft);
+}
+
+/* Resposta da pergunta frequente entra deslizando quando abre. */
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+details[open] > .resposta {
+  animation: abrir 0.35s var(--ease-soft);
+}
+
+/* Progresso da leitura, preso ao rolar da página. Navegador sem suporte simplesmente não mostra. */
+.progresso {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes progresso {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .progresso {
+    animation: progresso linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escaneando,
+  .faixa {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

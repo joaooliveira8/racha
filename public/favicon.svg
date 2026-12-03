@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Sem fundo: a comanda sozinha, em papel com contorno e linhas de tinta. Lê em aba clara e escura. -->
+  <g transform="translate(-4 -7.75) scale(3)" stroke="#1F1B16" stroke-width="0.75" stroke-linejoin="round">
+    <path fill="#FFFDF8" d="M3.5 3.5H11.9L10.3 8.5L12.3 12.5L10.7 20.5L9.8 21.8L8.8 20.5L7.8 21.8L6.8 20.5L5.8 21.8L4.8 20.5L3.5 21.6Z"/>
+    <path fill="#FFFDF8" transform="translate(0.9 1.2)" d="M13.3 3.5H19.6V21.6L19.2 20.5L18.2 21.8L17.2 20.5L16.2 21.8L15.2 20.5L14.2 21.8L13.2 20.5H12.1L13.7 12.5L11.7 8.5Z"/>
+    <g fill="#1F1B16" stroke="none">
+      <path d="M5.6 6.6H9.4V7.8H5.6ZM5.6 9.8H9.9V11H5.6ZM5.6 13H10.9V14.2H5.6Z"/>
+      <path transform="translate(0.9 1.2)" d="M13.4 6.6H17.4V7.8H13.4ZM13.8 9.8H17.4V11H13.8ZM14.6 13H17.4V14.2H14.6Z"/>
+    </g>
+  </g>
+</svg>

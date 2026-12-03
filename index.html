@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Racha · Conta dividida antes do garçom voltar</title>
+    <meta
+      name="description"
+      content="Racha divide a conta do bar, da república e da viagem: fotografe a comanda, marque quem pediu o quê e cada um paga a sua parte no Pix."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Racha · Conta dividida antes do garçom voltar" />
+    <meta property="og:description" content="Fotografe a comanda, marque quem pediu o quê e cada um paga a sua parte no Pix." />
+    <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Aplica o tema salvo antes da primeira pintura, para a página não piscar.
+      try {
+        var t = localStorage.getItem('racha-tema')
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.dataset.theme = t
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.setAttribute('content', t === 'dark' ? '#161513' : '#F7F4EE')
+          })
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
